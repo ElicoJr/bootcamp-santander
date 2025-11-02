@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Serviço OSRM - Calcula rotas entre pontos
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    container_name: osrm-rondonia
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
+    command: osrm-routed --algorithm mld /data/rondonia-latest.osrm --max-table-size 10000
+    restart: unless-stopped
+    networks:
+      - vroom-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '1.0'
+          memory: 2G
+
+  # Serviço VROOM - Otimiza rotas de múltiplos veículos
+  vroom:
+    image: vroomvrp/vroom-docker:latest
+    container_name: vroom-rondonia
+    ports:
+      - "3000:3000"
+    environment:
+      # Configura o VROOM para usar o OSRM local
+      - VROOM_ROUTER=osrm
+    volumes:
+      # Arquivo de configuração do VROOM
+      - ./vroom-config.yml:/conf/config.yml
+    restart: unless-stopped
+    networks:
+      - vroom-network
+    depends_on:
+      osrm:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  vroom-network:
+    driver: bridge
+    name: vroom-osrm-network
+
+volumes:
+  data:
+    driver: local

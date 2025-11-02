@@ -1,0 +1,145 @@
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "profile": "car",
+      "start": [-63.9004, -8.7619],
+      "end": [-63.9004, -8.7619],
+      "capacity": [15],
+      "skills": [1, 2],
+      "time_window": [28800, 64800],
+      "speed_factor": 1.0,
+      "max_tasks": 8,
+      "description": "Equipe 1 - Veículo Grande - Porto Velho Centro"
+    },
+    {
+      "id": 2,
+      "profile": "car",
+      "start": [-63.8534, -8.7431],
+      "end": [-63.8534, -8.7431],
+      "capacity": [10],
+      "skills": [1],
+      "time_window": [28800, 61200],
+      "speed_factor": 1.0,
+      "max_tasks": 6,
+      "description": "Equipe 2 - Veículo Médio - Porto Velho Zona Leste"
+    },
+    {
+      "id": 3,
+      "profile": "car",
+      "start": [-63.8734, -8.7231],
+      "end": [-63.8734, -8.7231],
+      "capacity": [8],
+      "skills": [2],
+      "time_window": [32400, 61200],
+      "speed_factor": 0.9,
+      "max_tasks": 5,
+      "description": "Equipe 3 - Veículo Pequeno - Porto Velho Zona Sul"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "location": [-63.9104, -8.7519],
+      "delivery": [2],
+      "service": 900,
+      "priority": 100,
+      "skills": [1],
+      "time_windows": [[32400, 39600]],
+      "description": "Entrega Prioritária - Hospital de Base - Arigolândia"
+    },
+    {
+      "id": 2,
+      "location": [-63.8834, -8.7331],
+      "delivery": [3],
+      "service": 600,
+      "priority": 50,
+      "skills": [1, 2],
+      "time_windows": [[36000, 54000]],
+      "description": "Entrega Normal - Escola Municipal - Olaria"
+    },
+    {
+      "id": 3,
+      "location": [-63.9204, -8.7719],
+      "delivery": [1],
+      "service": 600,
+      "priority": 75,
+      "skills": [1],
+      "time_windows": [[28800, 43200]],
+      "description": "Entrega Média - Prefeitura - Centro"
+    },
+    {
+      "id": 4,
+      "location": [-63.8634, -8.7531],
+      "delivery": [2],
+      "service": 1200,
+      "priority": 90,
+      "skills": [2],
+      "time_windows": [[34200, 43200]],
+      "description": "Entrega com Instalação - Empresa XYZ - Nacional"
+    },
+    {
+      "id": 5,
+      "location": [-63.8934, -8.7631],
+      "delivery": [1],
+      "service": 300,
+      "priority": 30,
+      "skills": [1, 2],
+      "time_windows": [[28800, 61200]],
+      "description": "Entrega Rápida - Residência - Lagoa"
+    },
+    {
+      "id": 6,
+      "location": [-63.9304, -8.7819],
+      "delivery": [4],
+      "service": 1800,
+      "priority": 100,
+      "skills": [1],
+      "time_windows": [[30600, 36000]],
+      "description": "Entrega Urgente - Shopping - Centro"
+    },
+    {
+      "id": 7,
+      "location": [-63.8434, -8.7131],
+      "delivery": [2],
+      "service": 600,
+      "priority": 40,
+      "skills": [2],
+      "time_windows": [[39600, 54000]],
+      "description": "Entrega Tarde - Condomínio - Flodoaldo Pontes"
+    },
+    {
+      "id": 8,
+      "location": [-63.9034, -8.7419],
+      "delivery": [1],
+      "service": 450,
+      "priority": 60,
+      "skills": [1, 2],
+      "time_windows": [[32400, 50400]],
+      "description": "Entrega Normal - Mercado - São Cristóvão"
+    },
+    {
+      "id": 9,
+      "location": [-63.8734, -8.7631],
+      "delivery": [3],
+      "service": 900,
+      "priority": 80,
+      "skills": [1],
+      "time_windows": [[28800, 46800]],
+      "description": "Entrega com Montagem - Loja - Industrial"
+    },
+    {
+      "id": 10,
+      "location": [-63.8834, -8.7231],
+      "delivery": [2],
+      "service": 600,
+      "priority": 50,
+      "skills": [1, 2],
+      "time_windows": [[36000, 57600]],
+      "description": "Entrega Normal - Escritório - Embratel"
+    }
+  ],
+  "options": {
+    "g": true
+  }
+}

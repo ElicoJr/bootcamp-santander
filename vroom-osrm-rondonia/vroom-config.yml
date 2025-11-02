@@ -1,0 +1,38 @@
+# Configuração do VROOM para Rondônia
+# Este arquivo configura como o VROOM se comunica com o OSRM
+
+# Servidor HTTP
+port: 3000
+host: 0.0.0.0
+
+# Configuração de log
+log:
+  level: info
+  file: /var/log/vroom.log
+
+# Configuração dos roteadores
+routers:
+  # Perfil para carros/veículos leves
+  car:
+    host: osrm
+    port: 5000
+
+  # Você pode adicionar outros perfis conforme necessário
+  # Por exemplo, se quiser usar diferentes tipos de veículos
+
+# Limites de recursos
+limits:
+  # Número máximo de veículos em uma otimização
+  max_vehicles: 50
+
+  # Número máximo de tarefas/entregas
+  max_jobs: 1000
+
+  # Tempo máximo de processamento em segundos
+  max_computing_time: 300
+
+# Threads para processamento paralelo
+threads: 4
+
+# Ativar log detalhado para debug (desative em produção)
+verbose: false

@@ -1,0 +1,38 @@
+# Dados de mapas (arquivos grandes)
+data/
+*.osm
+*.osm.pbf
+*.osrm
+*.osrm.*
+
+# Resultados de testes
+resultado*.json
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+.docker/

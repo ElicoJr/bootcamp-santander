@@ -1,0 +1,57 @@
+{
+  "vehicles": [
+    {
+      "id": 1,
+      "start": [-63.9004, -8.7619],
+      "end": [-63.9004, -8.7619],
+      "capacity": [10],
+      "time_window": [28800, 61200],
+      "description": "Equipe 1 - Porto Velho Centro"
+    },
+    {
+      "id": 2,
+      "start": [-63.8534, -8.7431],
+      "end": [-63.8534, -8.7431],
+      "capacity": [10],
+      "time_window": [28800, 61200],
+      "description": "Equipe 2 - Porto Velho Zona Leste"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "location": [-63.9104, -8.7519],
+      "delivery": [1],
+      "service": 600,
+      "description": "Entrega 1 - Bairro Arigolândia"
+    },
+    {
+      "id": 2,
+      "location": [-63.8834, -8.7331],
+      "delivery": [2],
+      "service": 600,
+      "description": "Entrega 2 - Bairro Olaria"
+    },
+    {
+      "id": 3,
+      "location": [-63.9204, -8.7719],
+      "delivery": [1],
+      "service": 600,
+      "description": "Entrega 3 - Centro"
+    },
+    {
+      "id": 4,
+      "location": [-63.8634, -8.7531],
+      "delivery": [1],
+      "service": 600,
+      "description": "Entrega 4 - Bairro Nacional"
+    },
+    {
+      "id": 5,
+      "location": [-63.8934, -8.7631],
+      "delivery": [2],
+      "service": 600,
+      "description": "Entrega 5 - Bairro Lagoa"
+    }
+  ]
+}
