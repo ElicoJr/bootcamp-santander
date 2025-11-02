@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # OSRM Backend - Motor de roteamento
+  osrm:
+    image: osrm/osrm-backend:latest
+    container_name: osrm-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
+    command: osrm-routed --algorithm mld /data/map.osrm --max-table-size 10000
+    restart: unless-stopped
+    networks:
+      - routing-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # VROOM Engine - Otimizador de rotas
+  vroom:
+    image: vroomvrp/vroom-docker:latest
+    container_name: vroom-engine
+    ports:
+      - "3000:3000"
+    environment:
+      - VROOM_ROUTER=osrm
+    volumes:
+      - ./vroom-conf.yml:/conf/config.yml
+    depends_on:
+      - osrm
+    restart: unless-stopped
+    networks:
+      - routing-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # API FastAPI - Interface de roteirização
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: routing-api
+    ports:
+      - "8000:8000"
+    environment:
+      - VROOM_URL=http://vroom:3000
+      - OSRM_URL=http://osrm:5000
+    volumes:
+      - ./api:/app
+    depends_on:
+      - vroom
+      - osrm
+    restart: unless-stopped
+    networks:
+      - routing-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  routing-network:
+    driver: bridge
+
+volumes:
+  osrm-data:

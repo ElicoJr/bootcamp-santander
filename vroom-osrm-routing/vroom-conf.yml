@@ -1,0 +1,27 @@
+# Configuração do VROOM
+routing:
+  osrm:
+    # Configuração do servidor OSRM
+    host: osrm
+    port: 5000
+
+# Limites de processamento
+limits:
+  max_jobs: 1000
+  max_vehicles: 100
+  max_computing_time: 300  # segundos
+
+# Configurações de otimização
+optimization:
+  # Número de threads para processamento paralelo
+  threads: 4
+  
+  # Exploração de soluções
+  exploration_level: 5
+  
+  # Timeout para otimização (segundos)
+  timeout: 60
+
+# Logging
+logging:
+  level: info
