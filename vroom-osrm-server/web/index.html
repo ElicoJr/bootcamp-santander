@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VROOM + OSRM - Servidor de Rotas Rondônia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .status-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .status-card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .service-status {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .status-online {
+            background: #28a745;
+            box-shadow: 0 0 10px #28a745;
+        }
+        
+        .status-offline {
+            background: #dc3545;
+        }
+        
+        .service-name {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+        
+        .service-url {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .examples-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .example-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .example-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .example-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .result-box pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 13px;
+            color: #333;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+        
+        .docs-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .docs-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .docs-section ul {
+            list-style: none;
+        }
+        
+        .docs-section li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            color: #333;
+        }
+        
+        .docs-section li strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 VROOM + OSRM - Servidor de Rotas</h1>
+            <p>Sistema de Otimização de Rotas para Rondônia, Brasil</p>
+        </div>
+        
+        <div class="status-card">
+            <h2>Status dos Serviços</h2>
+            <div id="status-container">
+                <div class="loading">Verificando serviços...</div>
+            </div>
+        </div>
+        
+        <div class="examples-section">
+            <div class="example-card">
+                <h3>📍 Rota Simples</h3>
+                <p>Calcule uma rota entre Porto Velho e Ji-Paraná</p>
+                <button class="btn" onclick="testarRotaSimples()">Testar Rota</button>
+                <div id="result-rota" class="result-box"></div>
+            </div>
+            
+            <div class="example-card">
+                <h3>🚚 Otimização de Entregas</h3>
+                <p>Otimize rotas para 2 veículos com 5 entregas</p>
+                <button class="btn" onclick="testarOtimizacao()">Testar Otimização</button>
+                <div id="result-otimizacao" class="result-box"></div>
+            </div>
+        </div>
+        
+        <div class="docs-section">
+            <h2>📚 Documentação Rápida</h2>
+            <ul>
+                <li><strong>API Status:</strong> GET /api/status</li>
+                <li><strong>Calcular Rota:</strong> POST /api/rota</li>
+                <li><strong>Otimizar Rotas:</strong> POST /api/otimizar</li>
+                <li><strong>Coordenadas de Referência:</strong> GET /api/coordenadas</li>
+                <li><strong>Exemplos:</strong> GET /api/exemplo/simples e /api/exemplo/otimizacao</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        // Verificar status dos serviços
+        async function verificarStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                const container = document.getElementById('status-container');
+                container.innerHTML = '';
+                
+                for (const [nome, info] of Object.entries(data.servicos)) {
+                    const statusClass = info.status === 'online' ? 'status-online' : 'status-offline';
+                    const statusText = info.status === 'online' ? 'Online' : 'Offline';
+                    
+                    container.innerHTML += `
+                        <div class="service-status">
+                            <div class="status-indicator ${statusClass}"></div>
+                            <div class="service-name">${nome.toUpperCase()}</div>
+                            <div class="service-url">${statusText}</div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                document.getElementById('status-container').innerHTML = 
+                    '<div class="loading">Erro ao verificar status dos serviços</div>';
+            }
+        }
+        
+        // Testar rota simples
+        async function testarRotaSimples() {
+            const resultBox = document.getElementById('result-rota');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = '<div class="loading">Calculando rota...</div>';
+            
+            try {
+                const response = await fetch('/api/rota', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        origem: [-8.7619, -63.9039],
+                        destino: [-10.8847, -61.9511]
+                    })
+                });
+                
+                const data = await response.json();
+                resultBox.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultBox.innerHTML = `<pre>Erro: ${error.message}</pre>`;
+            }
+        }
+        
+        // Testar otimização
+        async function testarOtimizacao() {
+            const resultBox = document.getElementById('result-otimizacao');
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = '<div class="loading">Otimizando rotas...</div>';
+            
+            try {
+                const response = await fetch('/api/otimizar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        veiculos: [
+                            {
+                                id: 1,
+                                inicio: [-8.7619, -63.9039],
+                                fim: [-8.7619, -63.9039],
+                                capacidade: [100]
+                            },
+                            {
+                                id: 2,
+                                inicio: [-8.7619, -63.9039],
+                                fim: [-8.7619, -63.9039],
+                                capacidade: [100]
+                            }
+                        ],
+                        entregas: [
+                            {id: 1, localizacao: [-8.7500, -63.9000], demanda: [10], tempo_servico: 300},
+                            {id: 2, localizacao: [-8.7600, -63.8900], demanda: [15], tempo_servico: 300},
+                            {id: 3, localizacao: [-8.7700, -63.9100], demanda: [20], tempo_servico: 300},
+                            {id: 4, localizacao: [-8.7400, -63.9200], demanda: [25], tempo_servico: 300},
+                            {id: 5, localizacao: [-8.7800, -63.8800], demanda: [30], tempo_servico: 300}
+                        ]
+                    })
+                });
+                
+                const data = await response.json();
+                resultBox.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultBox.innerHTML = `<pre>Erro: ${error.message}</pre>`;
+            }
+        }
+        
+        // Verificar status ao carregar
+        verificarStatus();
+        
+        // Atualizar status a cada 30 segundos
+        setInterval(verificarStatus, 30000);
+    </script>
+</body>
+</html>

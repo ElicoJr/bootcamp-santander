@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Serviço OSRM - Motor de Roteamento
+  osrm:
+    image: osrm/osrm-backend:latest
+    container_name: osrm-rondonia
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/data
+    command: >
+      bash -c "
+      if [ ! -f /data/rondonia-latest.osrm ]; then
+        echo 'Dados OSRM não encontrados. Execute o script setup.sh primeiro!';
+        exit 1;
+      fi;
+      osrm-routed --algorithm mld /data/rondonia-latest.osrm --max-table-size 10000
+      "
+    restart: unless-stopped
+    networks:
+      - vroom-network
+
+  # Serviço VROOM - Otimizador de Rotas
+  vroom:
+    image: vroomvrp/vroom-docker:latest
+    container_name: vroom-optimizer
+    ports:
+      - "3000:3000"
+    environment:
+      - VROOM_ROUTER=osrm
+    depends_on:
+      - osrm
+    restart: unless-stopped
+    networks:
+      - vroom-network
+
+  # API Flask - Interface Simplificada
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: vroom-api
+    ports:
+      - "8080:8080"
+    environment:
+      - OSRM_URL=http://osrm:5000
+      - VROOM_URL=http://vroom:3000
+      - FLASK_ENV=production
+    depends_on:
+      - osrm
+      - vroom
+    volumes:
+      - ./api:/app
+      - ./web:/app/web
+    restart: unless-stopped
+    networks:
+      - vroom-network
+
+networks:
+  vroom-network:
+    driver: bridge
